@@ -130,6 +130,36 @@ internal class Engine(
     /** The installation id once a sync was accepted, else null; the in-app fetch waits for it. */
     fun syncedInstallationId(): String? = if (store.get(SYNCED_AT) != null) store.get(ID) else null
 
+    /**
+     * Queues a custom event such as `order_placed` for `POST /track/`. Names are snake_case,
+     * at most 40 characters; property values must be String, Number or Boolean (others are
+     * dropped here). The server registers new names on first use. Each event carries its own
+     * time and a random idempotency key, so a retried batch is never counted twice.
+     */
+    fun trackEvent(name: String, properties: Map<String, Any?>) {
+        if (!EVENT_NAME.matches(name)) return log("event name $name must be snake_case, at most 40 characters; ignored")
+        val props = JSONObject()
+        for ((key, value) in properties) {
+            try {
+                when (value) {
+                    null -> Unit
+                    is String, is Boolean, is Number -> props.put(key, value)
+                    else -> log("property $key of $name must be a String, Number or Boolean; ignored")
+                }
+            } catch (e: Exception) {
+                log("property $key of $name is not a finite number; ignored")
+            }
+        }
+        enqueue(
+            CUSTOM_EVENTS,
+            JSONObject()
+                .put("name", name)
+                .put("properties", props)
+                .put("occurred_at", rfc3339(scheduler.now()))
+                .put("idempotency_key", newId()),
+        )
+    }
+
     /** Appends [event] to the queue under [key], dropping the oldest past the cap, and schedules a send. */
     private fun enqueue(key: String, event: JSONObject) {
         val queue = JSONArray(store.get(key) ?: "[]").put(event)
@@ -149,6 +179,7 @@ internal class Engine(
         store.put(
             FORGET to forgetId, ID to newId(), TOKEN to null, EXTERNAL to null,
             TOPICS to null, ATTRIBUTES to null, SYNCED_AT to null, EVENTS to null, IN_APP_EVENTS to null,
+            CUSTOM_EVENTS to null,
         )
         // Nothing is registered again until the app sets something or the next launch.
         store.put(SENT to payload())
@@ -185,7 +216,9 @@ internal class Engine(
             store.put(FORGET to null)
         }
         if (!sync()) return
-        if (sendEvents(EVENTS, "events")) sendEvents(IN_APP_EVENTS, "in-app/events")
+        if (!sendEvents(EVENTS, "events") || !sendEvents(IN_APP_EVENTS, "in-app/events")) return
+        // Custom events go after the sync, so the installation exists on the server.
+        sendEvents(CUSTOM_EVENTS, "track") { JSONObject().put("installation_id", store.get(ID)).put("events", it) }
     }
 
     /** Syncs if the payload differs from the last accepted one; false when a retry was scheduled. */
@@ -210,16 +243,24 @@ internal class Engine(
     }
 
     /**
-     * Sends the queue under [key] to [path] oldest first, up to 100 per request; a rejected batch is
-     * dropped, a failed one retried unchanged. False when a retry was scheduled.
+     * Sends the queue under [key] to [path] oldest first, up to 100 per request, each batch wrapped by
+     * [body]; a rejected batch is dropped, a failed one retried unchanged. False when a retry was scheduled.
      */
-    private fun sendEvents(key: String, path: String): Boolean {
+    private fun sendEvents(
+        key: String,
+        path: String,
+        body: (JSONArray) -> JSONObject = { JSONObject().put("events", it) },
+    ): Boolean {
         while (true) {
             val queue = JSONArray(store.get(key) ?: return true)
             if (queue.length() == 0) return true.also { store.put(key to null) }
             val batch = JSONArray()
             for (i in 0 until minOf(EVENT_BATCH, queue.length())) batch.put(queue.get(i))
-            post(path, JSONObject().put("events", batch).toString()) ?: return false
+            val response = post(path, body(batch).toString()) ?: return false
+            if (response.code in 200..299) {
+                val warnings = try { JSONObject(response.body).optJSONArray("warnings") } catch (e: Exception) { null }
+                warnings?.takeIf { it.length() > 0 }?.let { log("$path warnings: $it") }
+            }
             val rest = JSONArray()
             for (i in batch.length() until queue.length()) rest.put(queue.get(i))
             store.put(key to rest.takeIf { it.length() > 0 }?.toString())
@@ -292,6 +333,7 @@ internal class Engine(
         const val FORGET = "pending_forget_id"
         const val EVENTS = "pending_events"
         const val IN_APP_EVENTS = "pending_in_app_events"
+        const val CUSTOM_EVENTS = "pending_custom_events"
 
         // Saved by init for processes that start without it; app configuration, so forget keeps them.
         const val SDK_KEY = "sdk_key"
@@ -299,6 +341,9 @@ internal class Engine(
 
         /** The character set FCM accepts for topic names, matching the server's check. */
         private val TOPIC = Regex("[A-Za-z0-9._~%-]+")
+
+        /** Custom event names, matching the server's check. */
+        private val EVENT_NAME = Regex("[a-z][a-z0-9_]{0,39}")
 
         /** UTC RFC 3339 timestamp with milliseconds; SimpleDateFormat because java.time needs API 26. */
         private fun rfc3339(millis: Long): String =

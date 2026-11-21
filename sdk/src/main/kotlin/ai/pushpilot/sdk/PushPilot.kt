@@ -161,6 +161,19 @@ object PushPilot {
         dispatcher.submit { setTopics(copy) }
     }
 
+    /**
+     * Records a custom event such as `order_placed`, with properties whose values are String,
+     * Number or Boolean (a numeric `value` is summed in rollups). Names are snake_case, at most
+     * 40 characters. Events are stored on the device and sent in batches; new names appear in
+     * the dashboard on first use.
+     */
+    @JvmStatic
+    @JvmOverloads
+    fun track(name: String, properties: Map<String, Any?> = emptyMap()) {
+        val copy = HashMap(properties)
+        dispatcher.submit { trackEvent(name, copy) }
+    }
+
     /** Clears the external user id; the device stays registered and keeps receiving pushes. */
     @JvmStatic
     fun logout() = dispatcher.submit { logout() }

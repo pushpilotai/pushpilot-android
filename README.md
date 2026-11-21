@@ -166,6 +166,7 @@ All methods are static on `PushPilot` (`@JvmStatic`, so Java callers use `PushPi
 | `setPushToken(token: String?)` | Stores the FCM push address (Firebase Installation ID from `onRegistered`, or registration token from `onNewToken`) and syncs it. `null` clears it, and the device is then unreachable. |
 | `setExternalUserId(id: String?)` | Links this installation to your own user id (at most 255 characters). One user can have many installations. `null` clears it. |
 | `setAttributes(map: Map<String, Any?>)` | Merges custom attributes. Values must be `String`, `Number` or `Boolean`; pass datetimes as RFC 3339 strings, and pass `null` to remove an attribute. Only attributes declared on the dashboard are stored; the server drops the others with a warning. |
+| `track(name: String, properties: Map<String, Any?> = emptyMap())` | Records a custom event such as `order_placed`. Names are snake_case, at most 40 characters; property values must be `String`, `Number` or `Boolean` (others are dropped), and a numeric `value` is summed in rollups. New names are registered on first use (up to 100 per app, 20 properties each) and appear on the dashboard. Events are kept on the device and sent in batches. |
 | `setTopics(topics: List<String>)` | Replaces the topic list (at most 100; letters, digits and `-_.~%`). Invalid names are dropped. |
 | `logout()` | Clears the external user id. The device stays registered and keeps receiving pushes. |
 | `forget()` | Deletes this installation from PushPilot and clears all local SDK state except the saved SDK key and base URL, which are your app's configuration. Nothing is sent again until your app next calls a setter or the app next launches, which registers a new installation. To keep a user forgotten, stop calling the SDK for them. |
@@ -211,7 +212,9 @@ Tracking events go to `{baseUrl}/api/sdk/v1/events/` as `{"events": [...]}`, at 
 
 In-app messages are fetched with `GET {baseUrl}/api/sdk/v1/in-app/?installation_id=<id>` (same key header), and their events go to `{baseUrl}/api/sdk/v1/in-app/events/` as `{"events": [...]}`, at most 100 per request, each with `message_id`, `installation_id`, `type` (`shown`, `clicked` or `dismissed`), `button_id` (only on `clicked`) and `at`. Message pages, images and fonts are downloaded from the content URLs in the fetch answer, without the SDK key.
 
-Nothing else is collected: no advertising id, no location, no email or phone, and no events other than those. Like any HTTP request, the server sees the device's IP address; PushPilot uses it in memory for rate limiting.
+Custom events from `track` go to `{baseUrl}/api/sdk/v1/track/` as `{"installation_id": ..., "events": [...]}`, at most 100 per request, each with `name`, `properties`, `occurred_at` (RFC 3339 in UTC) and a random `idempotency_key`, so a retried batch is never counted twice. They are sent after delivery, click and in-app events, with the same retries and the same 1,000-event cap.
+
+Nothing else is collected: no advertising id, no location, no email or phone, and no events other than those and the ones your app passes to `track`. Like any HTTP request, the server sees the device's IP address; PushPilot uses it in memory for rate limiting.
 
 When requests are made:
 
@@ -229,6 +232,7 @@ What to declare depends on what you pass to the SDK. For the SDK's own data:
 - **Device or other IDs: collected.** PushPilot's installation id and the FCM push address (Firebase Installation ID or registration token). Purpose: app functionality (delivering notifications). Not optional for users of push.
 - **User IDs: collected**, only if you call `setExternalUserId`. Purpose: app functionality (sending to a signed-in user's devices).
 - **App interactions (App activity): collected.** Whether each notification was delivered and whether it or one of its buttons was tapped; for live activities, whether each was shown, swiped away or tapped; for in-app messages, whether each was shown, which buttons were tapped, and whether it was dismissed. Purpose: analytics (delivery and click reports).
+- **Custom events:** declare whatever category matches the events and properties you send with `track` (for example, purchase history or in-app actions).
 - **Custom attributes:** declare whatever category matches the values you send with `setAttributes` (for example, purchase history or app interactions).
 - Data is **encrypted in transit** (HTTPS) when you use the default base URL.
 - Users can **request deletion**: call `PushPilot.forget()` from your account-deletion or privacy flow.
