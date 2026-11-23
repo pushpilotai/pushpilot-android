@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "ai.pushpilot"
-version = "2.2.0"
+version = "2.3.0"
 
 android {
     namespace = "ai.pushpilot.sdk"

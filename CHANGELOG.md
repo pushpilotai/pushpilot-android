@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0 (2026-11-23)
+
+- `PushPilot.track(name, properties)` records custom events such as `order_placed`, which can start journeys. Names are snake_case, at most 40 characters; property values are `String`, `Number` or `Boolean`. Events are queued on disk (up to 1,000) and sent to `POST /api/sdk/v1/track/` after the sync, in batches of up to 100, each with its own time and a random idempotency key so a retried batch is never counted twice; `forget` drops them.
+
 ## 2.2.0 (2026-11-20)
 
 - In-app messages: the SDK fetches the installation's eligible in-app messages (`GET /api/sdk/v1/in-app/`) when the app comes to the foreground, at most once a minute, and caches each page with its images and fonts inlined before it may show. A slow phone (low-RAM, or under 3 GiB) gets a message's light page when it has one.
