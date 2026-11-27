@@ -1,0 +1,984 @@
+{
+ "about": "Test vectors for the compact start format (LIVE.md, 'Compact start format (contract version 3)'). `long` is what a decoder must produce from `z` (equal as JSON values; key order is not significant). `short_json` is the inflated text of `z`. An encoder's `z` need not match byte for byte: deflate output differs between libraries.",
+ "vectors": [
+  {
+   "name": "tiny",
+   "long": {
+    "fields": [],
+    "layout": {
+     "lock": {
+      "type": "text",
+      "text": "{{title}}"
+     }
+    }
+   },
+   "short_json": "{\"fields\":[],\"layout\":{\"K\":{\"a\":\"a\",\"e\":\"{{title}}\"}}}",
+   "z": "q1ZKy0zNSSlWsoqO1VHKSazMLy1RsqpW8gYRiUpWQKyjlAqkq6tLMktyUmtrlWprawE="
+  },
+  {
+   "name": "ride",
+   "long": {
+    "fields": [
+     {
+      "name": "initials",
+      "kind": "text",
+      "max": 3
+     },
+     {
+      "name": "car",
+      "kind": "text",
+      "max": 40
+     },
+     {
+      "name": "eta",
+      "kind": "number"
+     },
+     {
+      "name": "plate",
+      "kind": "text",
+      "max": 14
+     },
+     {
+      "name": "pin",
+      "kind": "text",
+      "max": 6
+     }
+    ],
+    "layout": {
+     "lock": {
+      "type": "layer",
+      "h": 160,
+      "bg": "#30D158",
+      "items": [
+       {
+        "type": "column",
+        "at": "top_leading",
+        "h": 160,
+        "pad": [
+         20,
+         22,
+         20,
+         22
+        ],
+        "items": [
+         {
+          "type": "text",
+          "text": "{{title}}",
+          "upper": true,
+          "size": 11,
+          "weight": "heavy",
+          "tracking": 0.06,
+          "color": "#000000"
+         },
+         {
+          "type": "spacer"
+         },
+         {
+          "type": "row",
+          "spacing": 8,
+          "align": "baseline",
+          "items": [
+           {
+            "type": "text",
+            "text": "{{eta}}",
+            "size": 64,
+            "weight": "heavy",
+            "tracking": -0.03,
+            "mono": true,
+            "color": "#000000"
+           },
+           {
+            "type": "text",
+            "text": "min",
+            "size": 24,
+            "weight": "heavy",
+            "color": "#000000"
+           }
+          ]
+         },
+         {
+          "type": "spacer"
+         },
+         {
+          "type": "text",
+          "runs": [
+           {
+            "text": "{{plate}} · PIN "
+           },
+           {
+            "text": "{{pin}}",
+            "weight": "heavy"
+           }
+          ],
+          "size": 13,
+          "weight": "semibold",
+          "color": "#000000"
+         }
+        ]
+       },
+       {
+        "type": "column",
+        "at": "trailing",
+        "pad": [
+         0,
+         22,
+         0,
+         0
+        ],
+        "spacing": 8,
+        "align": "center",
+        "items": [
+         {
+          "type": "text",
+          "text": "{{initials}}",
+          "w": 76,
+          "h": 76,
+          "radius": 38,
+          "bg": "#000000",
+          "size": 26,
+          "weight": "heavy",
+          "color": "#30D158"
+         },
+         {
+          "type": "icon",
+          "name": "car",
+          "color": "#000000",
+          "size": "m"
+         }
+        ]
+       }
+      ]
+     },
+     "island": {
+      "leading": {
+       "type": "row",
+       "spacing": 12,
+       "items": [
+        {
+         "type": "text",
+         "text": "{{initials}}",
+         "w": 40,
+         "h": 40,
+         "radius": 20,
+         "bg": "#2C2C2E",
+         "size": 14,
+         "weight": "semibold",
+         "color": "#FFFFFF"
+        },
+        {
+         "type": "column",
+         "spacing": 2,
+         "items": [
+          {
+           "type": "text",
+           "text": "{{title}}",
+           "size": 15,
+           "weight": "semibold",
+           "color": "#FFFFFF",
+           "lines": 1
+          },
+          {
+           "type": "text",
+           "text": "{{car}}",
+           "size": 12,
+           "color": "#A1A1A8",
+           "lines": 1
+          }
+         ]
+        }
+       ]
+      },
+      "trailing": {
+       "type": "column",
+       "spacing": 2,
+       "align": "trailing",
+       "items": [
+        {
+         "type": "text",
+         "text": "{{eta}}",
+         "size": 28,
+         "weight": "bold",
+         "mono": true,
+         "color": "#30D158"
+        },
+        {
+         "type": "text",
+         "text": "min",
+         "size": 11,
+         "color": "#A1A1A8"
+        }
+       ]
+      },
+      "center": {
+       "type": "spacer"
+      },
+      "bottom": {
+       "type": "row",
+       "spacing": 12,
+       "items": [
+        {
+         "type": "text",
+         "text": "{{plate}}",
+         "pad": [
+          6,
+          12,
+          6,
+          12
+         ],
+         "radius": 8,
+         "border": {
+          "color": "#636366",
+          "width": 1
+         },
+         "size": 13,
+         "weight": "semibold",
+         "tracking": 0.06,
+         "color": "#FFFFFF"
+        },
+        {
+         "type": "spacer"
+        },
+        {
+         "type": "row",
+         "spacing": 8,
+         "align": "baseline",
+         "items": [
+          {
+           "type": "text",
+           "text": "Start PIN",
+           "size": 12,
+           "color": "#A1A1A8"
+          },
+          {
+           "type": "text",
+           "text": "{{pin}}",
+           "size": 18,
+           "weight": "bold",
+           "tracking": 0.1,
+           "mono": true,
+           "color": "#30D158"
+          }
+         ]
+        }
+       ]
+      },
+      "compact_leading": {
+       "type": "icon",
+       "name": "car",
+       "color": "#30D158"
+      },
+      "compact_trailing": {
+       "type": "text",
+       "text": "{{eta}} min",
+       "size": 14,
+       "weight": "semibold",
+       "mono": true,
+       "color": "#30D158"
+      },
+      "minimal": {
+       "type": "icon",
+       "name": "car",
+       "color": "#30D158"
+      }
+     },
+     "small": {
+      "type": "row",
+      "spacing": 8,
+      "pad": 10,
+      "bg": "#30D158",
+      "items": [
+       {
+        "type": "text",
+        "text": "{{initials}}",
+        "w": 40,
+        "h": 40,
+        "radius": 20,
+        "bg": "#000000",
+        "size": 15,
+        "weight": "heavy",
+        "color": "#30D158"
+       },
+       {
+        "type": "column",
+        "items": [
+         {
+          "type": "text",
+          "text": "PIN {{pin}}",
+          "size": 12,
+          "weight": "bold",
+          "color": "#000000"
+         },
+         {
+          "type": "text",
+          "text": "{{eta}} min",
+          "size": 24,
+          "weight": "heavy",
+          "mono": true,
+          "color": "#000000"
+         }
+        ]
+       }
+      ]
+     },
+     "promoted": {
+      "title": "{{title}}",
+      "text": "{{car}} · {{plate}} · PIN {{pin}}",
+      "chip": "{{eta}} min"
+     }
+    }
+   },
+   "short_json": "{\"fields\":[{\"kind\":\"text\",\"max\":3,\"name\":\"initials\"},{\"kind\":\"text\",\"max\":40,\"name\":\"car\"},{\"kind\":\"number\",\"name\":\"eta\"},{\"kind\":\"text\",\"max\":14,\"name\":\"plate\"},{\"kind\":\"text\",\"max\":6,\"name\":\"pin\"}],\"layout\":{\"I\":{\"D\":{\"a\":\"f\",\"g\":[{\"9\":{\"b\":\"#636366\",\"o\":1},\"a\":\"a\",\"b\":\"#FFFFFF\",\"c\":13,\"e\":\"{{plate}}\",\"f\":\"semibold\",\"m\":0.06,\"p\":[6,12,6,12],\"q\":8},{\"a\":\"b\"},{\"a\":\"f\",\"g\":[{\"a\":\"a\",\"b\":\"#A1A1A8\",\"c\":12,\"e\":\"Start PIN\"},{\"a\":\"a\",\"b\":\"#30D158\",\"c\":18,\"e\":\"{{pin}}\",\"f\":\"bold\",\"l\":true,\"m\":0.1}],\"j\":8,\"t\":\"baseline\"}],\"j\":12},\"E\":{\"a\":\"b\"},\"G\":{\"a\":\"k\",\"b\":\"#30D158\",\"y\":\"car\"},\"H\":{\"a\":\"a\",\"b\":\"#30D158\",\"c\":14,\"e\":\"{{eta}} min\",\"f\":\"semibold\",\"l\":true},\"J\":{\"a\":\"f\",\"g\":[{\"a\":\"a\",\"b\":\"#FFFFFF\",\"c\":14,\"e\":\"{{initials}}\",\"f\":\"semibold\",\"h\":40,\"i\":\"#2C2C2E\",\"q\":20,\"w\":40},{\"a\":\"c\",\"g\":[{\"a\":\"a\",\"b\":\"#FFFFFF\",\"c\":15,\"e\":\"{{title}}\",\"f\":\"semibold\",\"z\":1},{\"a\":\"a\",\"b\":\"#A1A1A8\",\"c\":12,\"e\":\"{{car}}\",\"z\":1}],\"j\":2}],\"j\":12},\"L\":{\"a\":\"k\",\"b\":\"#30D158\",\"y\":\"car\"},\"O\":{\"a\":\"c\",\"g\":[{\"a\":\"a\",\"b\":\"#30D158\",\"c\":28,\"e\":\"{{eta}}\",\"f\":\"bold\",\"l\":true},{\"a\":\"a\",\"b\":\"#A1A1A8\",\"c\":11,\"e\":\"min\"}],\"j\":2,\"t\":\"trailing\"}},\"K\":{\"a\":\"g\",\"g\":[{\"a\":\"c\",\"g\":[{\"U\":true,\"a\":\"a\",\"b\":\"#000000\",\"c\":11,\"e\":\"{{title}}\",\"f\":\"heavy\",\"m\":0.06},{\"a\":\"b\"},{\"a\":\"f\",\"g\":[{\"a\":\"a\",\"b\":\"#000000\",\"c\":64,\"e\":\"{{eta}}\",\"f\":\"heavy\",\"l\":true,\"m\":-0.03},{\"a\":\"a\",\"b\":\"#000000\",\"c\":24,\"e\":\"min\",\"f\":\"heavy\"}],\"j\":8,\"t\":\"baseline\"},{\"a\":\"b\"},{\"T\":[{\"e\":\"{{plate}} · PIN \"},{\"e\":\"{{pin}}\",\"f\":\"heavy\"}],\"a\":\"a\",\"b\":\"#000000\",\"c\":13,\"f\":\"semibold\"}],\"h\":160,\"p\":[20,22,20,22],\"r\":\"top_leading\"},{\"a\":\"c\",\"g\":[{\"a\":\"a\",\"b\":\"#30D158\",\"c\":26,\"e\":\"{{initials}}\",\"f\":\"heavy\",\"h\":76,\"i\":\"#000000\",\"q\":38,\"w\":76},{\"a\":\"k\",\"b\":\"#000000\",\"c\":\"m\",\"y\":\"car\"}],\"j\":8,\"p\":[0,22,0,0],\"r\":\"trailing\",\"t\":\"center\"}],\"h\":160,\"i\":\"#30D158\"},\"M\":{\"F\":\"{{eta}} min\",\"P\":\"{{title}}\",\"e\":\"{{car}} · {{plate}} · PIN {{pin}}\"},\"N\":{\"a\":\"f\",\"g\":[{\"a\":\"a\",\"b\":\"#30D158\",\"c\":15,\"e\":\"{{initials}}\",\"f\":\"heavy\",\"h\":40,\"i\":\"#000000\",\"q\":20,\"w\":40},{\"a\":\"c\",\"g\":[{\"a\":\"a\",\"b\":\"#000000\",\"c\":12,\"e\":\"PIN {{pin}}\",\"f\":\"bold\"},{\"a\":\"a\",\"b\":\"#000000\",\"c\":24,\"e\":\"{{eta}} min\",\"f\":\"heavy\",\"l\":true}]}],\"i\":\"#30D158\",\"j\":8,\"p\":10}}}",
+   "z": "jVTbjtMwEP2Vang1KJc2W/KG2F1YLstKwBNaIbd1u6ZJWlIXtkT+Lt75MsZO7NhNAmmkqLHHM8fnnJkK1pxlqwOkXyrY8mIFKQj2KIBATh8hjQkUNGe4ygsuOM0OIElv5DSwoUtaulHFMV+wEuw2E3QoSTi1UfuMCjYUl7RhvAB5TyCjp91RQFrBjXpdqhfF/TUe2ejbPVdLC1x6ksT4JLixw4qS6DiKn3rzWv/wa4mbeH1VpKo0GilxeY3fB5bzxS5bKTiQBs8CxLPHIgkJI6JeCOg7pHOFXiVfgPnXwvGKvgjxmTdFo7roR0FLMbm7ubWHbXgcXIYzEz63GHlhETboMkhFeWQNzFAR9Q1xERAqhh5YxgsGzXIYIRdXhjiFGV6Zr22n9MkKDa9NVD/AqQGIwks5yVGxDo0NUEz2pqvcsD42tXFnn0QPtTm5Oh29xOcKtDwRLv5Ue4bf5YiKM1NRcJH1OuKXNtUIgasK+dMZ9JFahMgV490o+j+YqAH8rhjR3BOj1y3/Bh/WCfKm7xTk2k6ipBzttAGJmN4aTBsPU4vws3GmVynQP7/SOdUPjP44tZ03usfc3Mm0jwaT2e2ap1gj7jDi5oqmLSNunqFm8/B+0ji9GTP581t1/UTvdzu7TT7MXHxmShWNXRAmQT2n0PlRRPQbd0ol3m7/NWN0pfUj4+2UDDagIRPrXiRN91mQ2H3xXHffhRVw23cVlMDxumVUXULfISCBuYGxX833khWCld7NuYMeLfpeWfS6M5juzizndKpSpiOTUQcz3v5ndHlTcTaGOTu3XObGzi3PEs3McRE7vT/K4N0BftYw8l7Rzb2rWr3CQEr5Fw=="
+  },
+  {
+   "name": "drive_thru",
+   "long": {
+    "fields": [
+     {
+      "name": "ahead",
+      "kind": "number"
+     },
+     {
+      "name": "wait",
+      "kind": "text",
+      "max": 8
+     },
+     {
+      "name": "order",
+      "kind": "text",
+      "max": 6
+     }
+    ],
+    "layout": {
+     "defs": {
+      "glass": {
+       "type": "layer",
+       "w": 62,
+       "h": 32,
+       "items": [
+        {
+         "type": "shape",
+         "shape": "rect",
+         "at": "trailing",
+         "offset": [
+          -12,
+          0
+         ],
+         "w": 12,
+         "h": 22,
+         "radius": 3,
+         "fill": "#0B1B2B"
+        },
+        {
+         "type": "shape",
+         "shape": "rect",
+         "at": "leading",
+         "offset": [
+          8,
+          0
+         ],
+         "w": 6,
+         "h": 20,
+         "radius": 2,
+         "fill": "#0B1B2B"
+        }
+       ]
+      },
+      "booth": {
+       "type": "column",
+       "w": 70,
+       "fh": 1,
+       "bg": "#C8102E",
+       "align": "center",
+       "spacing": 6,
+       "items": [
+        {
+         "type": "path",
+         "d": "M0 0H14V12H0ZM28 0H42V12H28ZM56 0H70V12H56Z",
+         "view": [
+          70,
+          12
+         ],
+         "h": 12,
+         "fill": "#FFFFFF"
+        },
+        {
+         "type": "shape",
+         "shape": "rect",
+         "w": 34,
+         "h": 26,
+         "radius": 4,
+         "fill": "#FFD23F"
+        }
+       ]
+      },
+      "lane": {
+       "type": "layer",
+       "w": 376,
+       "h": 70,
+       "items": [
+        {
+         "type": "use",
+         "ref": "glass",
+         "w": 68,
+         "h": 38,
+         "pad": 3,
+         "radius": 15,
+         "bg": "$y",
+         "border": {
+          "color": "$r",
+          "width": 3
+         },
+         "pos": [
+          0.141,
+          0.5
+         ]
+        },
+        {
+         "type": "use",
+         "ref": "glass",
+         "w": 62,
+         "h": 32,
+         "radius": 12,
+         "bg": "$b",
+         "pos": [
+          0.393,
+          0.5
+         ],
+         "show": {
+          "field": "ahead",
+          "above": 1
+         }
+        },
+        {
+         "type": "use",
+         "ref": "glass",
+         "w": 62,
+         "h": 32,
+         "radius": 12,
+         "bg": "$w",
+         "pos": [
+          0.645,
+          0.5
+         ],
+         "show": {
+          "field": "ahead",
+          "above": 0
+         }
+        },
+        {
+         "type": "use",
+         "ref": "booth",
+         "at": "trailing"
+        }
+       ]
+      }
+     },
+     "lock": {
+      "type": "column",
+      "h": 160,
+      "bg": "#EFE4CF",
+      "pad": [
+       18,
+       0,
+       18,
+       0
+      ],
+      "spacing": 0,
+      "items": [
+       {
+        "type": "row",
+        "align": "baseline",
+        "pad": [
+         0,
+         22,
+         0,
+         22
+        ],
+        "items": [
+         {
+          "type": "text",
+          "text": "{{ahead}} cars ahead",
+          "size": 28,
+          "weight": "heavy",
+          "tracking": -0.03,
+          "color": "#2B1A0A"
+         },
+         {
+          "type": "spacer"
+         },
+         {
+          "type": "text",
+          "text": "about {{wait}}",
+          "size": 13,
+          "weight": "heavy",
+          "color": "#2B1A0A"
+         }
+        ]
+       },
+       {
+        "type": "spacer"
+       },
+       {
+        "type": "layer",
+        "h": 76,
+        "bg": "#3A3A3C",
+        "items": [
+         {
+          "type": "shape",
+          "shape": "line",
+          "at": "top",
+          "h": 3,
+          "stroke": "#EFE4CF",
+          "width": 3,
+          "dash": [
+           9,
+           6
+          ],
+          "cap": "butt"
+         },
+         {
+          "type": "shape",
+          "shape": "line",
+          "at": "bottom",
+          "h": 3,
+          "stroke": "#EFE4CF",
+          "width": 3,
+          "dash": [
+           9,
+           6
+          ],
+          "cap": "butt"
+         },
+         {
+          "type": "use",
+          "ref": "lane",
+          "colors": {
+           "y": "#C8102E",
+           "r": "#FFFFFF",
+           "b": "#7FA7D9",
+           "w": "#E8EDF2"
+          }
+         }
+        ]
+       },
+       {
+        "type": "spacer"
+       },
+       {
+        "type": "text",
+        "text": "Order {{order}} · have your code ready",
+        "pad": [
+         0,
+         22,
+         0,
+         22
+        ],
+        "size": 13,
+        "weight": "bold",
+        "color": "#2B1A0A"
+       }
+      ]
+     },
+     "island": {
+      "leading": {
+       "type": "text",
+       "text": "{{ahead}} cars ahead",
+       "size": 26,
+       "weight": "heavy",
+       "tracking": -0.02,
+       "color": "#FFFFFF",
+       "lines": 1
+      },
+      "trailing": {
+       "type": "text",
+       "runs": [
+        {
+         "text": "about ",
+         "color": "#A1A1A8"
+        },
+        {
+         "text": "{{wait}}",
+         "color": "#FFFFFF",
+         "weight": "semibold"
+        }
+       ],
+       "size": 13
+      },
+      "center": {
+       "type": "spacer"
+      },
+      "bottom": {
+       "type": "use",
+       "ref": "lane",
+       "h": 66,
+       "radius": 16,
+       "bg": "#1C1C1E",
+       "border": {
+        "color": "#48484A",
+        "width": 2,
+        "dash": [
+         6,
+         4
+        ]
+       },
+       "clip": true,
+       "colors": {
+        "y": "#5EF2C6",
+        "r": "#1F6B56",
+        "b": "#8E8E93",
+        "w": "#C7CCD6"
+       }
+      },
+      "compact_leading": {
+       "type": "use",
+       "ref": "glass",
+       "w": 30,
+       "h": 16,
+       "radius": 6,
+       "bg": "#5EF2C6"
+      },
+      "compact_trailing": {
+       "type": "text",
+       "text": "{{ahead}} ahead",
+       "size": 14,
+       "weight": "bold",
+       "color": "#5EF2C6"
+      },
+      "minimal": {
+       "type": "use",
+       "ref": "glass",
+       "w": 24,
+       "h": 13,
+       "radius": 5,
+       "bg": "#5EF2C6"
+      }
+     },
+     "small": {
+      "type": "row",
+      "spacing": 8,
+      "pad": 10,
+      "bg": "#EFE4CF",
+      "items": [
+       {
+        "type": "use",
+        "ref": "glass",
+        "w": 36,
+        "h": 20,
+        "radius": 7,
+        "bg": "#C8102E"
+       },
+       {
+        "type": "column",
+        "align": "leading",
+        "items": [
+         {
+          "type": "text",
+          "text": "About {{wait}}",
+          "size": 12,
+          "weight": "bold",
+          "color": "#8A5A33"
+         },
+         {
+          "type": "text",
+          "text": "{{ahead}} ahead",
+          "size": 24,
+          "weight": "heavy",
+          "color": "#2B1A0A"
+         }
+        ]
+       }
+      ]
+     },
+     "promoted": {
+      "title": "{{ahead}} cars ahead",
+      "text": "About {{wait}} · order {{order}}, have your code ready",
+      "chip": "{{ahead}} ahead"
+     }
+    }
+   },
+   "short_json": "{\"fields\":[{\"kind\":\"number\",\"name\":\"ahead\"},{\"kind\":\"text\",\"max\":8,\"name\":\"wait\"},{\"kind\":\"text\",\"max\":6,\"name\":\"order\"}],\"layout\":{\"I\":{\"D\":{\"8\":true,\"9\":{\"3\":[6,4],\"b\":\"#48484A\",\"o\":2},\"B\":{\"b\":\"#8E8E93\",\"r\":\"#1F6B56\",\"w\":\"#C7CCD6\",\"y\":\"#5EF2C6\"},\"a\":\"e\",\"h\":66,\"i\":\"#1C1C1E\",\"n\":\"lane\",\"q\":16},\"E\":{\"a\":\"b\"},\"G\":{\"a\":\"e\",\"h\":16,\"i\":\"#5EF2C6\",\"n\":\"glass\",\"q\":6,\"w\":30},\"H\":{\"a\":\"a\",\"b\":\"#5EF2C6\",\"c\":14,\"e\":\"{{ahead}} ahead\",\"f\":\"bold\"},\"J\":{\"a\":\"a\",\"b\":\"#FFFFFF\",\"c\":26,\"e\":\"{{ahead}} cars ahead\",\"f\":\"heavy\",\"m\":-0.02,\"z\":1},\"L\":{\"a\":\"e\",\"h\":13,\"i\":\"#5EF2C6\",\"n\":\"glass\",\"q\":5,\"w\":24},\"O\":{\"T\":[{\"b\":\"#A1A1A8\",\"e\":\"about \"},{\"b\":\"#FFFFFF\",\"e\":\"{{wait}}\",\"f\":\"semibold\"}],\"a\":\"a\",\"c\":13}},\"K\":{\"a\":\"c\",\"g\":[{\"a\":\"f\",\"g\":[{\"a\":\"a\",\"b\":\"#2B1A0A\",\"c\":28,\"e\":\"{{ahead}} cars ahead\",\"f\":\"heavy\",\"m\":-0.03},{\"a\":\"b\"},{\"a\":\"a\",\"b\":\"#2B1A0A\",\"c\":13,\"e\":\"about {{wait}}\",\"f\":\"heavy\"}],\"p\":[0,22,0,22],\"t\":\"baseline\"},{\"a\":\"b\"},{\"a\":\"g\",\"g\":[{\"3\":[9,6],\"6\":\"butt\",\"a\":\"i\",\"h\":3,\"o\":3,\"r\":\"top\",\"s\":\"line\",\"v\":\"#EFE4CF\"},{\"3\":[9,6],\"6\":\"butt\",\"a\":\"i\",\"h\":3,\"o\":3,\"r\":\"bottom\",\"s\":\"line\",\"v\":\"#EFE4CF\"},{\"B\":{\"b\":\"#7FA7D9\",\"r\":\"#FFFFFF\",\"w\":\"#E8EDF2\",\"y\":\"#C8102E\"},\"a\":\"e\",\"n\":\"lane\"}],\"h\":76,\"i\":\"#3A3A3C\"},{\"a\":\"b\"},{\"a\":\"a\",\"b\":\"#2B1A0A\",\"c\":13,\"e\":\"Order {{order}} · have your code ready\",\"f\":\"bold\",\"p\":[0,22,0,22]}],\"h\":160,\"i\":\"#EFE4CF\",\"j\":0,\"p\":[18,0,18,0]},\"M\":{\"F\":\"{{ahead}} ahead\",\"P\":\"{{ahead}} cars ahead\",\"e\":\"About {{wait}} · order {{order}}, have your code ready\"},\"N\":{\"a\":\"f\",\"g\":[{\"a\":\"e\",\"h\":20,\"i\":\"#C8102E\",\"n\":\"glass\",\"q\":7,\"w\":36},{\"a\":\"c\",\"g\":[{\"a\":\"a\",\"b\":\"#8A5A33\",\"c\":12,\"e\":\"About {{wait}}\",\"f\":\"bold\"},{\"a\":\"a\",\"b\":\"#2B1A0A\",\"c\":24,\"e\":\"{{ahead}} ahead\",\"f\":\"heavy\"}],\"t\":\"leading\"}],\"i\":\"#EFE4CF\",\"j\":8,\"p\":10},\"S\":{\"booth\":{\"a\":\"c\",\"ad\":1,\"g\":[{\"C\":[70,12],\"a\":\"j\",\"d\":\"M0 0H14V12H0ZM28 0H42V12H28ZM56 0H70V12H56Z\",\"h\":12,\"k\":\"#FFFFFF\"},{\"a\":\"i\",\"h\":26,\"k\":\"#FFD23F\",\"q\":4,\"s\":\"rect\",\"w\":34}],\"i\":\"#C8102E\",\"j\":6,\"t\":\"center\",\"w\":70},\"glass\":{\"a\":\"g\",\"g\":[{\"A\":[-12,0],\"a\":\"i\",\"h\":22,\"k\":\"#0B1B2B\",\"q\":3,\"r\":\"trailing\",\"s\":\"rect\",\"w\":12},{\"A\":[8,0],\"a\":\"i\",\"h\":20,\"k\":\"#0B1B2B\",\"q\":2,\"r\":\"leading\",\"s\":\"rect\",\"w\":6}],\"h\":32,\"w\":62},\"lane\":{\"a\":\"g\",\"g\":[{\"9\":{\"b\":\"$r\",\"o\":3},\"a\":\"e\",\"ae\":[0.141,0.5],\"h\":38,\"i\":\"$y\",\"n\":\"glass\",\"p\":3,\"q\":15,\"w\":68},{\"a\":\"e\",\"ab\":{\"ac\":1,\"u\":\"ahead\"},\"ae\":[0.393,0.5],\"h\":32,\"i\":\"$b\",\"n\":\"glass\",\"q\":12,\"w\":62},{\"a\":\"e\",\"ab\":{\"ac\":0,\"u\":\"ahead\"},\"ae\":[0.645,0.5],\"h\":32,\"i\":\"$w\",\"n\":\"glass\",\"q\":12,\"w\":62},{\"a\":\"e\",\"n\":\"booth\",\"r\":\"trailing\"}],\"h\":70,\"w\":376}}}}",
+   "z": "lVbbbtpAEP0VtM2jG+3FrI3fjMFNLzSVWvUhFQ8GHHACODUmCUX+rr73yzqzFwOG0AZLq4w9e/bM5cxmS26zdD5ZkeDHltxnywkJyHK9GKUFccgyWaRgJ7M0mZDKqR3K9LmEz4vkmQR+7faUZOVLXrL2yosJYFdDh8yTTb4uSbAl73Hp4eKToCzWqUM6aAlgJR0XfEew843rwxMCZE4CXjmkiz7qi9/3+x0BXwq0WCy7bQnWE1qRF0U9tDZotfsxjyTQJAmYKbyeATugl6mdETx9jBysebLE7z9JwCT49/E03DTC3e+sZSCYhTAHaIjpPFmtNIZUdASFvVd2b0JMZPWmMSC5DsFEbbcq71XV0vl3yC0ens+xFOTDEUasfhqDyybGOClWB0Dw5+MGy0OCt/SScof8grMB+VMzMvGPyNoqMu7C3mvc+031kuIUMnh8oskkIyh3S3XIIWHNFNunqgy7VbrIdKhDpw4TkyMqOOajpTiGt1N1HFq3B1adGN5lIQ1NYvzXJkYgX1v2M8iYpl2UjXA0JsbyAPyow7mDC9glIierdJ5Bsx0fNa1DQi10HAlbJHqsS9QWumS6TELJQmgJlPkDvF1hE2eqiR+Rbj/uu1GssF+FNsrLMl+cB9xp0YtDr9exWqyLrLQIMu3F3Gox8hnl/X0t1rLDVAENz6pKhPBE5JW1uMZZA7VQMwdq/ed3a5Y8pi2YO0VrnE/SVgF13+xLq1khQ4RJapiYmB1yRwKqvZkPvrgMIZQBJiI+qd8vLzcesg0POgfJ5of8ndPs4dDPVhCHEjAK5pa7SfiRgj09m6RN6vi0kPywHQphUsxPkT4cUud0eHbI7eSC8pjDh2w5VfZRCXxVAoZj9atqwTwvZ/vjAUADZsOJYPWgVtxMlTtwwKtqQFv0irnfGb+iNwPug+VytLh/M2hLMD2KZlvemKEI4d/v9bcN1sgH56/53OMi1ll2tYCKdFxqPQi3DqmuzJ26KTDscbos1S0Mnh7GpwsWNAdDCOtb4EOHBwrmliHtsi7vagp2PBRJNseUNhkxjoEgon+ER0/gcY1nK9SEk0Y9gmsTL20l76MgOnZ8XBT6fhd7UyFJUZKXzGUOvWwbSF9n7mLTaOcHFSVe2vpekr6tjYIaqbPHqifWe//b2ENER+wdws0ho2PNsF1Mp+DpaXjptk/AP/0n/FJpCxu8UUc7LqnuK09W8PsL"
+  },
+  {
+   "name": "mystery_drop",
+   "long": {
+    "fields": [
+     {
+      "name": "word",
+      "kind": "text",
+      "max": 8
+     },
+     {
+      "name": "shown",
+      "kind": "numbers",
+      "max": 8
+     },
+     {
+      "name": "clue",
+      "kind": "text",
+      "max": 32
+     },
+     {
+      "name": "reveal",
+      "kind": "time"
+     },
+     {
+      "name": "step",
+      "kind": "number"
+     }
+    ],
+    "layout": {
+     "defs": {
+      "tiles": {
+       "type": "grid",
+       "w": 322,
+       "h": 40,
+       "cols": 8,
+       "count": 8,
+       "gap": 6,
+       "labels": "{{word}}",
+       "filled": "shown",
+       "tile": {
+        "type": "text",
+        "text": "{{label}}",
+        "radius": 8,
+        "bg": "$on",
+        "border": {
+         "color": "$edge",
+         "width": 1
+        },
+        "size": 18,
+        "weight": "bold",
+        "color": "#FFFFFF"
+       },
+       "empty": {
+        "type": "text",
+        "text": "?",
+        "radius": 8,
+        "bg": "$off",
+        "size": 16,
+        "weight": "semibold",
+        "color": "$q"
+       }
+      }
+     },
+     "lock": {
+      "type": "column",
+      "h": 160,
+      "bg": "#D48BFF",
+      "pad": [
+       20,
+       22,
+       20,
+       22
+      ],
+      "items": [
+       {
+        "type": "row",
+        "items": [
+         {
+          "type": "text",
+          "text": "{{title}} · full reveal in",
+          "upper": true,
+          "size": 11,
+          "weight": "heavy",
+          "tracking": 0.06,
+          "color": "#000000"
+         },
+         {
+          "type": "timer",
+          "field": "reveal",
+          "mode": "down",
+          "size": 11,
+          "weight": "heavy",
+          "mono": true,
+          "color": "#000000"
+         }
+        ]
+       },
+       {
+        "type": "spacer"
+       },
+       {
+        "type": "use",
+        "ref": "tiles",
+        "colors": {
+         "on": "#000000",
+         "edge": "#000000",
+         "off": "#00000026",
+         "q": "#00000099"
+        }
+       },
+       {
+        "type": "spacer"
+       },
+       {
+        "type": "text",
+        "text": "{{clue}}",
+        "size": 13,
+        "weight": "semibold",
+        "color": "#000000"
+       }
+      ]
+     },
+     "island": {
+      "leading": {
+       "type": "column",
+       "items": [
+        {
+         "type": "text",
+         "text": "{{title}}",
+         "size": 15,
+         "weight": "semibold",
+         "color": "#FFFFFF"
+        },
+        {
+         "type": "text",
+         "text": "{{clue}}",
+         "size": 12,
+         "color": "#A1A1A8"
+        }
+       ]
+      },
+      "trailing": {
+       "type": "column",
+       "align": "trailing",
+       "items": [
+        {
+         "type": "text",
+         "text": "Full reveal in",
+         "size": 11,
+         "color": "#A1A1A8"
+        },
+        {
+         "type": "timer",
+         "field": "reveal",
+         "mode": "down",
+         "size": 20,
+         "weight": "bold",
+         "mono": true,
+         "color": "#D48BFF"
+        }
+       ]
+      },
+      "center": {
+       "type": "spacer"
+      },
+      "bottom": {
+       "type": "column",
+       "spacing": 12,
+       "items": [
+        {
+         "type": "use",
+         "ref": "tiles",
+         "colors": {
+          "on": "#2C2C2E",
+          "edge": "#D48BFF",
+          "off": "#1C1C1E",
+          "q": "#8E8E93"
+         }
+        },
+        {
+         "type": "row",
+         "items": [
+          {
+           "type": "text",
+           "text": "A new letter with every clue",
+           "size": 12,
+           "color": "#A1A1A8"
+          },
+          {
+           "type": "spacer"
+          },
+          {
+           "type": "text",
+           "runs": [
+            {
+             "text": "Guess first",
+             "color": "#FFFFFF",
+             "weight": "semibold"
+            },
+            {
+             "text": ", buy first",
+             "color": "#A1A1A8"
+            }
+           ],
+           "size": 12
+          }
+         ]
+        }
+       ]
+      },
+      "compact_leading": {
+       "type": "icon",
+       "name": "lock",
+       "color": "#D48BFF"
+      },
+      "compact_trailing": {
+       "type": "timer",
+       "field": "reveal",
+       "mode": "down",
+       "size": 14,
+       "weight": "semibold",
+       "mono": true,
+       "color": "#D48BFF"
+      },
+      "minimal": {
+       "type": "icon",
+       "name": "lock",
+       "color": "#D48BFF"
+      }
+     },
+     "small": {
+      "type": "row",
+      "spacing": 8,
+      "pad": 10,
+      "bg": "#D48BFF",
+      "items": [
+       {
+        "type": "icon",
+        "name": "lock",
+        "color": "#000000",
+        "size": "l"
+       },
+       {
+        "type": "column",
+        "items": [
+         {
+          "type": "text",
+          "text": "{{title}}",
+          "size": 12,
+          "weight": "bold",
+          "color": "#000000"
+         },
+         {
+          "type": "text",
+          "text": "{{word}}",
+          "size": 18,
+          "weight": "heavy",
+          "tracking": 0.06,
+          "mono": true,
+          "color": "#000000"
+         }
+        ]
+       }
+      ]
+     },
+     "promoted": {
+      "title": "{{title}}: {{word}}",
+      "text": "{{clue}}",
+      "chip": "Clue {{step}}",
+      "timer": {
+       "type": "timer",
+       "field": "reveal",
+       "mode": "down"
+      }
+     }
+    }
+   },
+   "short_json": "{\"fields\":[{\"kind\":\"text\",\"max\":8,\"name\":\"word\"},{\"kind\":\"numbers\",\"max\":8,\"name\":\"shown\"},{\"kind\":\"text\",\"max\":32,\"name\":\"clue\"},{\"kind\":\"time\",\"name\":\"reveal\"},{\"kind\":\"number\",\"name\":\"step\"}],\"layout\":{\"I\":{\"D\":{\"a\":\"c\",\"g\":[{\"B\":{\"edge\":\"#D48BFF\",\"off\":\"#1C1C1E\",\"on\":\"#2C2C2E\",\"q\":\"#8E8E93\"},\"a\":\"e\",\"n\":\"tiles\"},{\"a\":\"f\",\"g\":[{\"a\":\"a\",\"b\":\"#A1A1A8\",\"c\":12,\"e\":\"A new letter with every clue\"},{\"a\":\"b\"},{\"T\":[{\"b\":\"#FFFFFF\",\"e\":\"Guess first\",\"f\":\"semibold\"},{\"b\":\"#A1A1A8\",\"e\":\", buy first\"}],\"a\":\"a\",\"c\":12}]}],\"j\":12},\"E\":{\"a\":\"b\"},\"G\":{\"a\":\"k\",\"b\":\"#D48BFF\",\"y\":\"lock\"},\"H\":{\"a\":\"l\",\"b\":\"#D48BFF\",\"c\":14,\"f\":\"semibold\",\"l\":true,\"u\":\"reveal\",\"x\":\"down\"},\"J\":{\"a\":\"c\",\"g\":[{\"a\":\"a\",\"b\":\"#FFFFFF\",\"c\":15,\"e\":\"{{title}}\",\"f\":\"semibold\"},{\"a\":\"a\",\"b\":\"#A1A1A8\",\"c\":12,\"e\":\"{{clue}}\"}]},\"L\":{\"a\":\"k\",\"b\":\"#D48BFF\",\"y\":\"lock\"},\"O\":{\"a\":\"c\",\"g\":[{\"a\":\"a\",\"b\":\"#A1A1A8\",\"c\":11,\"e\":\"Full reveal in\"},{\"a\":\"l\",\"b\":\"#D48BFF\",\"c\":20,\"f\":\"bold\",\"l\":true,\"u\":\"reveal\",\"x\":\"down\"}],\"t\":\"trailing\"}},\"K\":{\"a\":\"c\",\"g\":[{\"a\":\"f\",\"g\":[{\"U\":true,\"a\":\"a\",\"b\":\"#000000\",\"c\":11,\"e\":\"{{title}} · full reveal in\",\"f\":\"heavy\",\"m\":0.06},{\"a\":\"l\",\"b\":\"#000000\",\"c\":11,\"f\":\"heavy\",\"l\":true,\"u\":\"reveal\",\"x\":\"down\"}]},{\"a\":\"b\"},{\"B\":{\"edge\":\"#000000\",\"off\":\"#00000026\",\"on\":\"#000000\",\"q\":\"#00000099\"},\"a\":\"e\",\"n\":\"tiles\"},{\"a\":\"b\"},{\"a\":\"a\",\"b\":\"#000000\",\"c\":13,\"e\":\"{{clue}}\",\"f\":\"semibold\"}],\"h\":160,\"i\":\"#D48BFF\",\"p\":[20,22,20,22]},\"M\":{\"5\":{\"a\":\"l\",\"u\":\"reveal\",\"x\":\"down\"},\"F\":\"Clue {{step}}\",\"P\":\"{{title}}: {{word}}\",\"e\":\"{{clue}}\"},\"N\":{\"a\":\"f\",\"g\":[{\"a\":\"k\",\"b\":\"#000000\",\"c\":\"l\",\"y\":\"lock\"},{\"a\":\"c\",\"g\":[{\"a\":\"a\",\"b\":\"#000000\",\"c\":12,\"e\":\"{{title}}\",\"f\":\"bold\"},{\"a\":\"a\",\"b\":\"#000000\",\"c\":18,\"e\":\"{{word}}\",\"f\":\"heavy\",\"l\":true,\"m\":0.06}]}],\"i\":\"#D48BFF\",\"j\":8,\"p\":10},\"S\":{\"tiles\":{\"1\":{\"a\":\"a\",\"b\":\"$q\",\"c\":16,\"e\":\"?\",\"f\":\"semibold\",\"i\":\"$off\",\"q\":8},\"R\":6,\"V\":8,\"W\":8,\"X\":\"shown\",\"Z\":{\"9\":{\"b\":\"$edge\",\"o\":1},\"a\":\"a\",\"b\":\"#FFFFFF\",\"c\":18,\"e\":\"{{label}}\",\"f\":\"bold\",\"i\":\"$on\",\"q\":8},\"a\":\"n\",\"ag\":\"{{word}}\",\"h\":40,\"w\":322}}}}",
+   "z": "jVXbbptAEP2V1TSPq8pgx8K8VIljp/dUvatVHsBebOI1JFziWIjv6nu/rDOLWbOG2gEJMcvsnDkzZ5YCglDIeQru7wJWYTQHFzLxlAGHtfcErsMh8tYCVzdxMoeSa68oX/siSduO6TLeRE3PZry+rf1mMheGW4jL+msiHoUn24B7jzQT91DecpDeNs4zcAt4Q48rengEgL4LReySlsR8QdteXA2cy+kUv8VBQLY1xntCdkSmPcabzAeynIkzGfUxDRVR5adSlSJVudFqoHHI8tDyaeuFhbeD1gxcC2kT+AWLxIZJkWUiYZswWzKkmWyZrgVF8NXbVxVRRZqqC6oQ17lIUxaESUpFJQapWId+LKvumNC0gTM/3+42ULnqJFVa5S0t3alXDpO6dJQCXNfWqqakS7dFS8azFbm9rt1ky40gBgdJYr/AzZJccMj3feaA4oB5pRx4226hUVpdEAI4r2gWRRZmUpRlV1VONqYoqAW4GQvC4f3zmN+cSNMAsiqgaS4lq0izMNLJddbO7lVUnlk3bGRG4ky8UIbRAkpM8V13invJfquDGpn31GVmrgvM/v5hgUmjynMpvMctTTq4vZe9YYvbYdTmnpPkzOkwJlrH3U10ZdtDPdPa4WFvjUbHp9pvC8fIv38gnEPVYTeW6DbEHoZGY++x7thZ2+bqSXr7QGzOm3P039GY4vsYEVlR0AGogD81u+PiFzqr1RdT2hw+1hjmmbXqYqjyaMj9qNSN0tjdE9k9jcZOp96pGXRqpBaYOrzM6t6pXxHW2Ooh3y/Et+orvlg1+xr87GGHO6xwX0HrsKLoZ6QrJR4HY34GF92/K5wf6vlT//U4/CKMET0UgJIoyhAxSn7kENPEpecLaZasTiLa50CByPQWZrVQcQMU3IZ+tHaJ1z8="
+  }
+ ]
+}
