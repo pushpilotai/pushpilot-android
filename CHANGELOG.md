@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.0 (unreleased)
+
+- Live activities read the compact attributes (contract version 3): `z`, base64 of raw deflate of `{"fields", "layout"}` with the layout's keys shortened by the PushPilot key table, on every step. The server sends it to SDK 2.4.0 and later, which keeps big designs under FCM's 4,096-byte limit. The older `fields` and `layout` still work, and `name` may be missing in both.
+- If a push carries `z` with `fields` or `layout`, `z` is used. A `z` that cannot be read (bad base64, deflate or JSON, or no `fields` or `layout` inside) is logged as a live push that cannot be read and not shown; there is no fallback layout.
+
 ## 2.3.0 (2026-11-23)
 
 - `PushPilot.track(name, properties)` records custom events such as `order_placed`, which can start journeys. Names are snake_case, at most 40 characters; property values are `String`, `Number` or `Boolean`. Events are queued on disk (up to 1,000) and sent to `POST /api/sdk/v1/track/` after the sync, in batches of up to 100, each with its own time and a random idempotency key so a retried batch is never counted twice; `forget` drops them.
