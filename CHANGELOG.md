@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.4.0 (unreleased)
+## 2.4.0 (2026-11-28)
 
 - Live activities read the compact attributes (contract version 3): `z`, base64 of raw deflate of `{"fields", "layout"}` with the layout's keys shortened by the PushPilot key table, on every step. The server sends it to SDK 2.4.0 and later, which keeps big designs under FCM's 4,096-byte limit. The older `fields` and `layout` still work, and `name` may be missing in both.
 - If a push carries `z` with `fields` or `layout`, `z` is used. A `z` that cannot be read (bad base64, deflate or JSON, or no `fields` or `layout` inside) is logged as a live push that cannot be read and not shown; there is no fallback layout.
