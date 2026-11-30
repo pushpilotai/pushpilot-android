@@ -51,7 +51,7 @@ internal object LiveNotifier {
         // An end keeps the final state until its removal time, 4 hours after the end when none is given (as iOS).
         val until = if (update.event == "end") update.dismissAtSec ?: (now / 1000 + END_KEPT_SEC) else update.endsAtSec
         if (until * 1000 <= now) return manager.cancel(update.activityId, 0)
-        val views = LiveViews(context, update, images(update), now)
+        val views = LiveViews(context, update, images(update), update.drawnAt(now))
         val builder = builder(context, manager)
             .setSmallIcon(Notifier.smallIcon(context, Notifier.metaData(context)))
             .setContentTitle(update.alertTitle ?: update.title)
@@ -108,7 +108,11 @@ internal object LiveNotifier {
         update.fill(p.optString("sub_text")).takeIf { it.isNotEmpty() }?.let { builder.setSubText(it) }
         update.fill(p.optString("chip")).take(7).takeIf { it.isNotEmpty() }?.let { builder.setShortCriticalText(it) }
         p.optJSONObject("progress")?.let { progressStyle(context, it, views, update)?.let(builder::setStyle) }
-        p.optJSONObject("timer")?.let { timer ->
+        val timer = p.optJSONObject("timer")
+        if (timer != null && update.event == "end") {
+            // The header's clock cannot be stopped, so an ended activity shows its last value there as text.
+            if (update.fill(p.optString("sub_text")).isEmpty()) views.timerText(timer)?.let { builder.setSubText(it) }
+        } else if (timer != null) {
             update.time(timer.optString("field"))?.let {
                 builder.setWhen(it * 1000).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(timer.optString("mode") != "up")
             }
@@ -140,7 +144,7 @@ internal object LiveNotifier {
             style.addProgressPoint(Notification.ProgressStyle.Point(at).apply { color?.let { setColor(it) } })
         }
         views.drawable("pushpilot_live_" + block.optString("tracker"))?.let { style.setProgressTrackerIcon(Icon.createWithResource(context, it)) }
-        return style.setProgress((update.fraction(block, System.currentTimeMillis()) * 1000).toInt())
+        return style.setProgress((update.fraction(block, update.drawnAt(System.currentTimeMillis())) * 1000).toInt())
     }
 
     /** Downloads the layout's https images (after filling their tokens), at most four, small enough for a notification. */

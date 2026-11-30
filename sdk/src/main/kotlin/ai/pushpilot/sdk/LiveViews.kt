@@ -321,11 +321,12 @@ internal class LiveViews(
     /**
      * A chronometer counting down to, or up from, a time field, with the text's size and colour
      * (weight on Android 16); nothing when the field is missing. A chronometer only counts as a
-     * clock, so another `format` is a text of the value when the step is drawn.
+     * clock and a stopped one shows a new value each time it is drawn, so another `format` and an
+     * ended activity's timer are a text of the value when the step is drawn.
      */
     private fun timer(block: JSONObject): Part? {
         val at = live.time(block.optString("field")) ?: return null
-        if (block.optString("format").ifEmpty { "clock" } != "clock") {
+        if (live.event == "end" || block.optString("format").ifEmpty { "clock" } != "clock") {
             return text(JSONObject(block.toString()).put("type", "text").put("text", painter.text.timer(block)).apply { remove("runs") })
         }
         val views = RemoteViews(pkg, R.layout.pushpilot_live_timer)
@@ -338,6 +339,9 @@ internal class LiveViews(
         tint(views, id, block.optString("color"))
         return Part(views, id)
     }
+
+    /** What a timer block shows at the time the step is drawn, or null without its field. */
+    fun timerText(block: JSONObject): String? = painter.text.timer(block)
 
     /** Label and value rows: the label quiet on the left, the value bold on the right. */
     private fun pairs(block: JSONObject, narrow: Boolean): Part {

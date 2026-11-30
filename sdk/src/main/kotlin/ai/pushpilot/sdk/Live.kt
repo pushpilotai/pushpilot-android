@@ -65,6 +65,9 @@ internal class LiveUpdate(
     /** A time field's value in Unix seconds, or null. */
     fun time(name: String): Long? = (values.opt(name) as? Number)?.toLong()
 
+    /** The time to draw the step at: when the activity ended for an end, so timers and timed progress stop there; else now. */
+    fun drawnAt(nowMs: Long): Long = if (event == "end") timestampMs else nowMs
+
     /** A progress block's value from 0 to 1: its number field, or how far [nowMs] is between its two time fields. */
     fun fraction(block: JSONObject, nowMs: Long): Double {
         block.optString("value").takeIf { it.isNotEmpty() }?.let { return (number(it) ?: 0.0).coerceIn(0.0, 1.0) }
