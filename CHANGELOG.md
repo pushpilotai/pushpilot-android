@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.5.0 (2026-11-30)
 
 - Live activities: a notification kept after its activity ended stops its timers and timed progress where the activity ended, instead of counting on.
 

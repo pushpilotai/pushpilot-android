@@ -11,7 +11,7 @@ Registers your app's installation with PushPilot and forwards its FCM push addre
 
 ```kotlin
 dependencies {
-    implementation("ai.pushpilot:sdk:2.4.0")
+    implementation("ai.pushpilot:sdk:2.5.0")
 }
 ```
 
